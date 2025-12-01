@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucas Strange Dev | Serviços Digitais</title>
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Cabeçalho com tema de jogo */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #00ffcc;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #0f0c29, #302b63);
+            padding: 5px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00ffcc, #00ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+        
+        .tagline {
+            color: #aaa;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+        
+        /* Nível e progresso - elemento gamificado */
+        .level-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+        }
+        
+        .level-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .level-label {
+            font-size: 14px;
+            color: #00ffcc;
+        }
+        
+        .level-value {
+            font-weight: bold;
+            color: #ffcc00;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 75%; /* Valor de exemplo */
+            background: linear-gradient(90deg, #ff0080, #ff8c00);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg, 
+                rgba(255, 255, 255, 0.2) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                rgba(255, 255, 255, 0.2) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            background-size: 20px 20px;
+            animation: moveStripes 1s linear infinite;
+        }
+        
+        /* Cards de serviços com tema de jogo */
+        .services-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 24px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::before {
+            content: '🎮';
+            margin-right: 10px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .service-card {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffcc;
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.3);
+        }
+        
+        .service-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            color: white;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            z-index: 2;
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-bottom: 2px solid #00ffcc;
+        }
+        
+        .service-info {
+            padding: 15px;
+        }
+        
+        .service-name {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #00ccff;
+        }
+        
+        .service-description {
+            color: #ccc;
+            font-size: 13px;
+        }
+        
+        /* Redes sociais com ícones gamificados */
+        .social-section {
+            margin-bottom: 30px;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .social-card {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .social-card:hover {
+            transform: scale(1.1);
+            border-color: #ffcc00;
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+        }
+
+        .social-links {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+    }
+
+        .social-links a {
+            font-size: 28px;
+            color:  #00ccff;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ff0066; /* muda de cor ao passar o mouse */
+            transform: scale(1.2);
+        }
+
+        
+        /*.social-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: block;
+        }*/
+        
+        .social-name {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        /* Botão de contato */
+        .contact-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4);
+        }
+        
+        .contact-button::after {
+            content: '🎯';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        /* Rodapé */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .xp-counter {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            border: 1px solid #00ffcc;
+        }
+        
+        /* Animações */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 0; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Efeitos de partículas */
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: rgba(0, 255, 204, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 26px;
+            }
+            
+            .service-image {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-badge">APRIMORE SUA PRESENÇA DIGITAL</div>
+            <div class="floating">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="PixelWeb Dev" class="avatar">
+            </div>
+            <h1>Lucas Strange Dev</h1>
+            <p class="tagline">Transformando ideias em experiências digitais épicas</p>
+            
+            <div class="level-container">
+                <div class="level-info">
+                    <span class="level-label">Nível do Dev</span>
+                    <span class="level-value">87 / 100</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </header>
+        
+        <section class="services-section">
+            <h2 class="section-title">MISSÕES DISPONÍVEIS</h2>
+            
+            <div class="services-grid">
+                <div class="service-card" data-service="landing">
+                    <div class="service-badge">POPULAR</div>
+                    <img src="image/foto-1.png" alt="Landing Pages" class="service-image">
+                    <div class="service-info">
+                        <h3 class="service-name">Landing Pages</h3>
+                        <p class="service-description">Conversões épicas com designs high-level</p>
+                    </div>
+                </div>
+                
+                <div class="service-card" data-service="linkbio">
+                    <div class="service-badge">NOVO</div>
+                    <img src="image/foto-2.png" alt="Link na Bio" class="service-image">
+                    <div class="service-info">
+                        <h3 class="service-name">Link na Bio</h3>
+                        <p class="service-description">Central de links gamificada</p>
+                    </div>
+                </div>
+                
+                <div class="service-card" data-service="sites">
+                    <div class="service-badge">BOSS</div>
+                    <img src="image/foto-3.jpg" alt="Sites Completos" class="service-image">
+                    <div class="service-info">
+                        <h3 class="service-name">Sites Completos</h3>
+                        <p class="service-description">Websites responsivos e otimizados</p>
+                    </div>
+                </div>
+                
+                <div class="service-card" data-service="cardapio">
+                    <div class="service-badge">HOT</div>
+                    <img src="image/foto-4.jpg" alt="Cardápio Digital" class="service-image">
+                    <div class="service-info">
+                        <h3 class="service-name">Cardápio Digital</h3>
+                        <p class="service-description">Experiência interativa para restaurantes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="social-section">
+            <h2 class="section-title">CONECTE-SE</h2>
+
+                                        <!-- Importa os ícones do Font Awesome -->
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+                    <div class="social-links">
+                        <a href="https://instagram.com/lucasilvacode" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/seuPerfil" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://wa.me/5585982170871" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://youtube.com/seuCanal" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+            
+           <!---- <div class="social-grid">
+                <a href="https://instagram.com" target="_blank" class="social-card" data-social="instagram">
+                    <span class="social-icon">📸</span>
+                    <span class="social-name">Instagram</span>
+                </a>
+                
+                <a href="https://tiktok.com" target="_blank" class="social-card" data-social="tiktok">
+                    <span class="social-icon">🎵</span>
+                    <span class="social-name">TikTok</span>
+                </a>
+                
+                <a href="https://facebook.com" target="_blank" class="social-card" data-social="facebook">
+                    <span class="social-icon">📘</span>
+                    <span class="social-name">Facebook</span>
+                </a>
+                
+                <a href="https://wa.me/5511999999999" target="_blank" class="social-card" data-social="whatsapp">
+                    <span class="social-icon">💬</span>
+                    <span class="social-name">WhatsApp</span>
+                </a>
+            </div> -->
+        </section>
+        
+        <button class="contact-button" id="contactBtn">PORTFÓLIO</button>
+        
+        <footer>
+            <p>Lucas Strange Dev | Desenvolvimento Digital </p>
+            <div class="xp-counter">
+                <span>XP Total: <strong>12,450</strong></span>
+            </div>
+            <p style="margin-top: 15px; font-size: 12px;">© 2023 - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        // Efeitos gamificados
+        document.addEventListener('DOMContentLoaded', function() {
+            // Efeito de clique nos cards de serviço
+            const serviceCards = document.querySelectorAll('.service-card');
+            const contactBtn = document.getElementById('contactBtn');
+            
+            serviceCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Efeito visual de seleção
+                    this.style.transform = 'scale(0.95)';
+                    this.style.borderColor = '#ffcc00';
+                    
+                    // Remover destaque de outros cards
+                    serviceCards.forEach(otherCard => {
+                        if (otherCard !== this) {
+                            otherCard.style.borderColor = 'transparent';
+                        }
+                    });
+                    
+                    // Efeito sonoro simulado
+                    playSelectSound();
+                    
+                    // Atualizar o botão com o serviço selecionado
+                    const serviceName = this.querySelector('.service-name').textContent;
+                    contactBtn.textContent = `SELECIONAR: ${serviceName}`;
+                    
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-5px)';
+                    }, 200);
+                });
+            });
+            
+            // Efeito no botão de contato
+            contactBtn.addEventListener('click', function() {
+                // Animação de clique
+                this.style.transform = 'scale(0.95)';
+                
+                // Efeito visual
+                this.style.background = 'linear-gradient(45deg, #00ffcc, #00ccff)';
+                
+                // Simular som de clique
+                playClickSound();
+                
+                // Abrir WhatsApp após pequeno delay
+                setTimeout(() => {
+                    window.open('https://wa.me/5585982170871?text=Olá! Gostaria de saber mais sobre seus serviços de desenvolvimento.', '_blank');
+                    this.style.transform = '';
+                    this.style.background = 'linear-gradient(45deg, #ff0080, #ff8c00)';
+                }, 300);
+            });
+            
+            // Efeito de hover nas redes sociais
+            const socialCards = document.querySelectorAll('.social-card');
+            socialCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const social = this.getAttribute('data-social');
+                    let emoji = '🎮';
+                    
+                    switch(social) {
+                        case 'instagram': emoji = '📸'; break;
+                        case 'tiktok': emoji = '🎵'; break;
+                        case 'facebook': emoji = '📘'; break;
+                        case 'whatsapp': emoji = '💬'; break;
+                    }
+                    
+                    this.querySelector('.social-icon').textContent = emoji;
+                });
+            });
+            
+            // Criar partículas no fundo
+            createParticles();
+            
+            // Simular aumento de XP ao interagir
+            let xp = 12450;
+            const xpElement = document.querySelector('.xp-counter strong');
+            
+            // Aumentar XP ao clicar em serviços
+            serviceCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    xp += 25;
+                    xpElement.textContent = xp.toLocaleString();
+                    
+                    // Efeito visual de ganho de XP
+                    const xpEffect = document.createElement('div');
+                    xpEffect.textContent = '+25 XP';
+                    xpEffect.style.position = 'fixed';
+                    xpEffect.style.color = '#ffcc00';
+                    xpEffect.style.fontWeight = 'bold';
+                    xpEffect.style.pointerEvents = 'none';
+                    xpEffect.style.zIndex = '1000';
+                    xpEffect.style.animation = 'float 2s ease-out forwards';
+                    
+                    // Posicionar próximo ao card clicado
+                    const rect = this.getBoundingClientRect();
+                    xpEffect.style.left = rect.left + 'px';
+                    xpEffect.style.top = rect.top + 'px';
+                    
+                    document.body.appendChild(xpEffect);
+                    
+                    // Remover após animação
+                    setTimeout(() => {
+                        xpEffect.remove();
+                    }, 2000);
+                });
+            });
+        });
+        
+        // Função para criar partículas no fundo
+        function createParticles() {
+            const colors = ['#00ffcc', '#ff0080', '#ffcc00', '#00ccff'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Posição aleatória
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                
+                // Tamanho aleatório
+                const size = Math.random() * 5 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Cor aleatória
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Opacidade aleatória
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                
+                // Animação
+                particle.style.animation = `float ${Math.random() * 10 + 10}s linear infinite`;
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                document.body.appendChild(particle);
+            }
+        }
+        
+        // Funções para simular sons (apenas efeitos visuais)
+        function playSelectSound() {
+            // Em um site real, aqui seria um áudio
+            console.log('🔊 Som de seleção');
+        }
+        
+        function playClickSound() {
+            // Em um site real, aqui seria um áudio
+            console.log('🔊 Som de clique');
+        }
+    </script>
+</body>
+</html>
